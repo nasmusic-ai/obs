@@ -53,7 +53,7 @@ export default function Index() {
   const [resolution, setResolution] = useState<keyof typeof RESOLUTIONS>('720p');
   const [fps, setFps] = useState(30);
   const [bitrate, setBitrate] = useState('Auto');
-  const [cameraType, setCameraType] = useState<CameraType>(CameraType.front);
+  const [cameraType, setCameraType] = useState<any>(CameraType?.front || 'front');
 
   // Stream state
   const [isStreaming, setIsStreaming] = useState(false);
