@@ -13,9 +13,22 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Camera, CameraType } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
 import { LiveStreamView } from '../components/LiveStreamView';
+
+// Import Camera types only on native platforms
+let Camera: any = null;
+let CameraType: any = { front: 'front', back: 'back' };
+
+if (Platform.OS !== 'web') {
+  try {
+    const cameraModule = require('expo-camera');
+    Camera = cameraModule.Camera;
+    CameraType = cameraModule.CameraType;
+  } catch (error) {
+    console.warn('Camera module not available:', error);
+  }
+}
 
 const { width } = Dimensions.get('window');
 
