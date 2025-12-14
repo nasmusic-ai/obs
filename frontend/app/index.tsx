@@ -234,7 +234,7 @@ export default function Index() {
 
         {/* Camera Preview */}
         <View style={styles.cameraContainer}>
-          {Platform.OS !== 'web' ? (
+          {Platform.OS !== 'web' && ApiVideoLiveStreamView ? (
             <ApiVideoLiveStreamView
               ref={liveStreamRef}
               style={styles.camera}
@@ -252,8 +252,11 @@ export default function Index() {
             />
           ) : (
             <View style={[styles.camera, styles.webPlaceholder]}>
-              <Ionicons name="videocam-off" size={60} color="#666" />
-              <Text style={styles.webText}>Camera preview not available on web</Text>
+              <Ionicons name="phone-portrait-outline" size={60} color="#FF6B35" />
+              <Text style={styles.webText}>📱 This app requires a physical device</Text>
+              <Text style={[styles.webText, { fontSize: 12, marginTop: 8 }]}>
+                Install Expo Go on your phone and scan the QR code
+              </Text>
             </View>
           )}
 
