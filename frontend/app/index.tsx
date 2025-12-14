@@ -77,6 +77,13 @@ export default function Index() {
 
   const requestPermissions = async () => {
     try {
+      // On web, Camera module is not available, so just set permissions to false
+      if (Platform.OS === 'web' || !Camera) {
+        setCameraPermission(false);
+        setMicPermission(false);
+        return;
+      }
+
       const cameraStatus = await Camera.requestCameraPermissionsAsync();
       const micStatus = await Camera.requestMicrophonePermissionsAsync();
       
