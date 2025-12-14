@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "Orange Ai LIVE",
+    "slug": "orange-ai-live",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,14 +9,26 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app needs access to your camera to livestream video.",
+        "NSMicrophoneUsageDescription": "This app needs access to your microphone to livestream audio."
+      },
+      "bundleIdentifier": "com.orangeai.live"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "INTERNET"
+      ],
+      "package": "com.orangeai.live"
     },
     "web": {
       "bundler": "metro",
@@ -32,6 +44,14 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#000"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Orange Ai LIVE to access your camera for livestreaming.",
+          "microphonePermission": "Allow Orange Ai LIVE to access your microphone for livestreaming audio.",
+          "recordAudioAndroid": true
         }
       ]
     ],
