@@ -525,16 +525,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  webPlaceholder: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#1a1a1a',
-  },
-  webText: {
-    color: '#666',
-    marginTop: 12,
-    fontSize: 14,
-  },
   flipButton: {
     position: 'absolute',
     top: 16,
