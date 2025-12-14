@@ -15,17 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Camera, CameraType } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
-
-// Only import native module on mobile platforms
-let ApiVideoLiveStreamView: any = null;
-if (Platform.OS !== 'web') {
-  try {
-    const { ApiVideoLiveStreamView: LiveStreamView } = require('@api.video/react-native-livestream');
-    ApiVideoLiveStreamView = LiveStreamView;
-  } catch (error) {
-    console.warn('RTMP streaming library not available:', error);
-  }
-}
+import { LiveStreamView } from '../components/LiveStreamView';
 
 const { width } = Dimensions.get('window');
 
