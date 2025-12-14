@@ -224,34 +224,24 @@ export default function Index() {
 
         {/* Camera Preview */}
         <View style={styles.cameraContainer}>
-          {Platform.OS !== 'web' && ApiVideoLiveStreamView ? (
-            <ApiVideoLiveStreamView
-              ref={liveStreamRef}
-              style={styles.camera}
-              camera={cameraType === CameraType.front ? 'front' : 'back'}
-              video={{
-                fps: fps,
-                resolution: resolution,
-                bitrate: bitrate === 'Auto' ? undefined : parseInt(bitrate) * 1000,
-              }}
-              audio={{
-                bitrate: 128000,
-              }}
-              isMuted={false}
-              enablePinchedZoom={true}
-            />
-          ) : (
-            <View style={[styles.camera, styles.webPlaceholder]}>
-              <Ionicons name="phone-portrait-outline" size={60} color="#FF6B35" />
-              <Text style={styles.webText}>📱 This app requires a physical device</Text>
-              <Text style={[styles.webText, { fontSize: 12, marginTop: 8 }]}>
-                Install Expo Go on your phone and scan the QR code
-              </Text>
-            </View>
-          )}
+          <LiveStreamView
+            ref={liveStreamRef}
+            style={styles.camera}
+            camera={cameraType === CameraType.front ? 'front' : 'back'}
+            video={{
+              fps: fps,
+              resolution: resolution,
+              bitrate: bitrate === 'Auto' ? undefined : parseInt(bitrate) * 1000,
+            }}
+            audio={{
+              bitrate: 128000,
+            }}
+            isMuted={false}
+            enablePinchedZoom={true}
+          />
 
           {/* Camera controls overlay */}
-          {!isStreaming && (
+          {!isStreaming && Platform.OS !== 'web' && (
             <TouchableOpacity style={styles.flipButton} onPress={toggleCamera}>
               <Ionicons name="camera-reverse" size={28} color="#fff" />
             </TouchableOpacity>
